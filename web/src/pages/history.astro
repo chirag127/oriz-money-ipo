@@ -3,54 +3,30 @@ import Base from '../layouts/Base.astro';
 import { loadHistory } from '../lib/data';
 
 const history = loadHistory();
-const BASE = import.meta.env.BASE_URL;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const toc = [{ id: 'snapshots', label: 'Snapshots' }];
 ---
-
-<Base title="History — IPO GMP Terminal" desc="Hourly archive of India IPO grey-market-premium snapshots.">
-  <header class="hero">
-    <div class="wrap hero-inner">
-      <span class="tag"><span class="pulse" aria-hidden="true"></span><a href={BASE}>← Terminal</a></span>
-      <h1>Snapshot <span class="ticker">history</span></h1>
-      <p class="sub">Every hourly GMP snapshot, newest first. Each row is a committed data point — see how the open-IPO board moved over time.</p>
-      <div class="meta"><span><b>{history.length}</b> snapshots archived</span></div>
-    </div>
-  </header>
-
-  <main class="wrap">
+<Base title="History: IPO GMP Terminal" desc="Archive of India IPO grey-market-premium snapshots." toc={toc}>
+  <div class="w-full">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Snapshot history</h1>
+    <p class="mt-2 text-lg text-muted-foreground">Every committed GMP snapshot, newest first. <b>{history.length}</b> snapshots archived.</p>
+    <h2 id="snapshots" class="mt-6 scroll-mt-4 text-xl font-semibold">Snapshots</h2>
     {history.length === 0 ? (
-      <p class="empty">No history yet. Snapshots accumulate hourly.</p>
+      <p class="mt-3 text-muted-foreground">No history yet.</p>
     ) : (
-      <table class="ledger">
-        <thead>
-          <tr><th>Date</th><th>Picks</th><th class="hide-sm">Source</th><th>Top movers</th></tr>
-        </thead>
-        <tbody>
-          {history.map((h) => (
-            <tr>
-              <td class="name">{h.date}</td>
-              <td class="gmp" style="color:var(--up);width:60px">{h.count_picks}</td>
-              <td class="hide-sm" style="color:var(--dim)">{h.source || '—'}</td>
-              <td>
-                {h.top.map((t) => (
-                  <a href={`${BASE}ipo/${t.slug}`} class="chip">{t.name} <b>{(t.gmp_pct ?? 0).toFixed(0)}%</b></a>
-                ))}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
+        {history.map((h) => (
+          <li class="rounded-lg border bg-card p-4">
+            <p class="text-sm text-muted-foreground">{h.source || 'source n/a'}</p>
+            <h3 class="mt-1 text-lg font-semibold">{h.date} <span class="text-sm font-normal text-muted-foreground">· {h.count_picks} picks</span></h3>
+            <p class="mt-2 flex flex-wrap gap-2 text-sm">
+              {h.top.map((t) => (
+                <a href={`${B}ipo/${t.slug}`} class="rounded-full border px-3 py-1 hover:bg-muted">{t.name} <b class="gain">{(t.gmp_pct ?? 0).toFixed(0)}%</b></a>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
     )}
-  </main>
-
-  <footer>
-    <div class="wrap">
-      Not investment advice. · <a href={BASE}>Terminal</a>
-    </div>
-  </footer>
-
-  <style is:global>
-    .chip { display: inline-flex; gap: 5px; align-items: baseline; margin: 0 8px 6px 0; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--dim); }
-    .chip b { color: var(--up); font-family: var(--font-mono); }
-    .chip:hover { border-color: var(--up); }
-  </style>
+  </div>
 </Base>

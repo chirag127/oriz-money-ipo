@@ -1,12 +1,10 @@
 // @ts-check
+import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
-// Static dark GMP-terminal site for ipo.oriz.in. Reads ../data/latest.json at
-// build time (the scraper commits it hourly; CF Pages rebuilds on push).
-//
-// PAGES_BASE lets the same source build for two hosts:
-//   Cloudflare Pages -> '/' (ipo.oriz.in)
-//   GitHub Pages     -> '/oriz-ipo/' (gh.oriz.in/oriz-ipo/)
+// ipo.oriz.in. Reads ../data/latest.json at build time (the scraper commits
+// it daily). PAGES_BASE: '/' for Cloudflare Pages, '/oriz-ipo/' for GitHub Pages.
 const base = process.env.PAGES_BASE || '/';
 
 export default defineConfig({
@@ -14,4 +12,6 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'ignore',
+  integrations: [react()],
+  vite: { plugins: [tailwindcss()] },
 });
