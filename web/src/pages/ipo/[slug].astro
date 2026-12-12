@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { Card, CardContent, CardDescription, CardTitle } from '@chirag127/oriz-shell/ui/card';
 import { loadSnapshot, type Ipo } from '../../lib/data';
 
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -39,7 +40,7 @@ const subs = [['Overall', ipo.sub_total], ['QIB', ipo.sub_qib], ['NII', ipo.sub_
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{ipo.name}</h1>
     <ul class="mt-4 grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))]">
       {facts.map(([k, v]) => (
-        <li class="rounded-lg border bg-card p-3"><p class="text-sm text-muted-foreground">{k}</p><p class="num text-lg font-semibold">{v}</p></li>
+        <li><Card size="sm" className="h-full"><CardContent className="gap-0"><CardDescription>{k}</CardDescription><p class="num text-lg font-semibold">{v}</p></CardContent></Card></li>
       ))}
     </ul>
     <div class="mt-8 space-y-8 oriz-reading">
@@ -48,7 +49,7 @@ const subs = [['Overall', ipo.sub_total], ['QIB', ipo.sub_qib], ['NII', ipo.sub_
       {hasSub && (
         <section id="subscription" class="scroll-mt-4 space-y-3"><h2 class="text-2xl font-semibold">Subscription</h2>
           <ul class="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))]">
-            {subs.map(([k, v]) => <li class="rounded-lg border bg-card p-3"><p class="text-sm text-muted-foreground">{k}</p><p class="num text-xl font-semibold">{sub(v)}</p></li>)}
+            {subs.map(([k, v]) => <li><Card size="sm" className="h-full"><CardContent className="gap-0"><CardDescription>{k}</CardDescription><p class="num text-xl font-semibold">{sub(v)}</p></CardContent></Card></li>)}
           </ul>
         </section>
       )}
@@ -56,7 +57,7 @@ const subs = [['Overall', ipo.sub_total], ['QIB', ipo.sub_qib], ['NII', ipo.sub_
         {ipo.videos.length > 0 ? (
           <ul class="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
             {ipo.videos.map((v) => (
-              <li><a class="block h-full rounded-lg border bg-card p-4 text-base hover:bg-muted" href={v.url} target="_blank" rel="noopener"><span class="font-semibold">{v.title}</span><span class="mt-1 block text-sm text-muted-foreground">{v.channel || 'Unknown channel'} · {v.views ? v.views.toLocaleString('en-IN') : 'n/a'} views</span></a></li>
+              <li><a class="block h-full" href={v.url} target="_blank" rel="noopener"><Card size="sm" className="h-full hover:bg-muted"><CardContent className="gap-1"><CardTitle className="text-base font-semibold">{v.title}</CardTitle><CardDescription>{v.channel || 'Unknown channel'} · {v.views ? v.views.toLocaleString('en-IN') : 'n/a'} views</CardDescription></CardContent></Card></a></li>
             ))}
           </ul>
         ) : <p class="text-muted-foreground">No YouTube reviews gathered yet.</p>}

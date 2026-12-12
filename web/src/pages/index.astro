@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import { Progress } from '@chirag127/oriz-shell/ui/progress';
 import { loadSnapshot } from '../lib/data';
 
 const snap = loadSnapshot();
@@ -27,18 +30,22 @@ const toc = [{ id: 'picks', label: 'Ranked IPOs' }];
           const sme = /sme/i.test(ipo.ipo_type);
           return (
             <li>
-              <a href={`${B}ipo/${ipo.slug}`} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
-                <div class="flex items-start justify-between gap-3">
-                  <p class="text-sm text-muted-foreground">#{i + 1} · {sme ? 'SME' : 'Mainboard'} · {ipo.status || 'IPO'}</p>
-                  <p class="num text-xl font-bold gain">{pct.toFixed(1)}%</p>
-                </div>
-                <h3 class="mt-1 text-lg font-semibold">{ipo.name}</h3>
-                <div class="mt-2 h-1.5 overflow-hidden rounded bg-muted"><div class="h-full bg-primary" style={`width:${Math.min(100, (pct / maxPct) * 100)}%`}></div></div>
-                <p class="mt-2 text-sm text-muted-foreground">
-                  {ipo.price_band ? `Band ${ipo.price_band}` : 'Band n/a'}
-                  {ipo.videos.length > 0 && <> · {stars(ipo.review_score)} {ipo.videos.length} reviews</>}
-                </p>
-                {ipo.summary && <p class="mt-1 text-sm text-muted-foreground">{ipo.summary.slice(0, 130)}{ipo.summary.length > 130 ? '…' : ''}</p>}
+              <a href={`${B}ipo/${ipo.slug}`} class="block h-full">
+                <Card size="sm" className="h-full hover:bg-muted">
+                  <CardHeader>
+                    <CardDescription className="flex flex-wrap items-center gap-2">#{i + 1} <Badge variant="outline">{sme ? 'SME' : 'Mainboard'}</Badge> {ipo.status || 'IPO'}</CardDescription>
+                    <CardAction><span class="num text-xl font-bold gain">{pct.toFixed(1)}%</span></CardAction>
+                    <CardTitle><h3 class="text-lg font-semibold">{ipo.name}</h3></CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Progress value={Math.min(100, (pct / maxPct) * 100)} aria-label={`GMP ${pct.toFixed(1)} percent`} />
+                    <p class="text-sm text-muted-foreground">
+                      {ipo.price_band ? `Band ${ipo.price_band}` : 'Band n/a'}
+                      {ipo.videos.length > 0 && <> · {stars(ipo.review_score)} {ipo.videos.length} reviews</>}
+                    </p>
+                    {ipo.summary && <p class="text-sm text-muted-foreground">{ipo.summary.slice(0, 130)}{ipo.summary.length > 130 ? '…' : ''}</p>}
+                  </CardContent>
+                </Card>
               </a>
             </li>
           );

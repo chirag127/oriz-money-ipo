@@ -1,28 +1,35 @@
 ---
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
+
 interface Props {
   toc: { id: string; label: string }[];
   nav: { label: string; href: string }[];
 }
 const { toc, nav } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => path === href.replace(/\/$/, '');
+const link = (current: boolean) => buttonVariants({ variant: current ? 'default' : 'ghost', size: 'sm' }) + ' w-full justify-start';
 ---
 <aside aria-label="IPO navigation" class="w-full shrink-0 px-4 pt-6 sm:px-6 lg:w-72 lg:self-start lg:pr-0 lg:pl-8">
-  <div class="rounded-xl border bg-card p-4 text-sm">
-    <nav aria-label="Sections">
-      <p class="mb-2 px-2 font-semibold text-muted-foreground">IPO</p>
-      <ul class="flex flex-wrap gap-1 lg:grid">
-        {nav.map((n) => (
-          <li><a href={n.href} aria-current={path === n.href.replace(/\/$/, '') ? 'page' : undefined} class:list={['block rounded-md px-2 py-1.5 hover:bg-muted', path === n.href.replace(/\/$/, '') && 'bg-primary text-primary-foreground hover:bg-primary']}>{n.label}</a></li>
-        ))}
-      </ul>
-    </nav>
-    {toc.length > 0 && (
-      <nav aria-label="On this page" class="mt-4">
-        <p class="mb-2 px-2 font-semibold text-muted-foreground">On this page</p>
+  <Card size="sm">
+    <CardContent>
+      <nav aria-label="Sections">
+        <p class="mb-2 px-2 font-semibold text-muted-foreground">IPO</p>
         <ul class="flex flex-wrap gap-1 lg:grid">
-          {toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 hover:bg-muted">{t.label}</a></li>))}
+          {nav.map((n) => (
+            <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} class={link(isCurrent(n.href))}>{n.label}</a></li>
+          ))}
         </ul>
       </nav>
-    )}
-  </div>
+      {toc.length > 0 && (
+        <nav aria-label="On this page" class="mt-2">
+          <p class="mb-2 px-2 font-semibold text-muted-foreground">On this page</p>
+          <ul class="flex flex-wrap gap-1 lg:grid">
+            {toc.map((t) => (<li><a href={`#${t.id}`} class={link(false)}>{t.label}</a></li>))}
+          </ul>
+        </nav>
+      )}
+    </CardContent>
+  </Card>
 </aside>
