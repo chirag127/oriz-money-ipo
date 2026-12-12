@@ -1,14 +1,14 @@
 """Notifier formatting + LLM fallback tests (no network, no real send)."""
 
+from ipo_watch.llm.summary import _template_blurb, analyse_comments, summarise
 from ipo_watch.models import Ipo, ReviewVideo
 from ipo_watch.notify.channels import (
-    format_messages,
     _fmt_ntfy,
     _ipo_block,
-    send_telegram,
+    format_messages,
     send_ntfy,
+    send_telegram,
 )
-from ipo_watch.llm.summary import summarise, analyse_comments, _template_blurb
 
 
 def _ipo(name, pct, review=0.0, slug=""):
@@ -102,6 +102,7 @@ def test_g4f_gives_up_after_first_failure(monkeypatch):
     model per call — the 2026-12-01 run timed out retrying it for 20+ minutes."""
     import sys
     import types
+
     from ipo_watch.llm import summary as s
 
     calls = []

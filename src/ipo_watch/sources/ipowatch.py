@@ -45,7 +45,7 @@ class IpoWatch(Source):
             board = "SME" if "sme" in heading.lower() else (
                 "Mainboard" if "mainboard" in heading.lower() else "")
 
-            def col(cells, *keys):
+            def col(cells, *keys, idx=idx):
                 for k in keys:
                     for h, i in idx.items():
                         if k in h and i < len(cells):

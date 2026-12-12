@@ -13,7 +13,7 @@ import logging
 import math
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from ..models import Ipo, ReviewVideo
 
@@ -43,7 +43,7 @@ def _yt_search(query: str, n: int) -> list[dict]:
     proc = None
     for cmd in candidates:
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90, check=False)
             break
         except (subprocess.TimeoutExpired, FileNotFoundError, OSError) as e:
             log.warning("yt-dlp attempt failed for %r: %s", query, e)
@@ -67,10 +67,10 @@ def _recency_weight(upload_date: str) -> float:
     if not upload_date or len(upload_date) < 8:
         return 0.5
     try:
-        d = datetime.strptime(upload_date[:8], "%Y%m%d").replace(tzinfo=timezone.utc)
+        d = datetime.strptime(upload_date[:8], "%Y%m%d").replace(tzinfo=UTC)
     except ValueError:
         return 0.5
-    days = max(0.0, (datetime.now(timezone.utc) - d).days)
+    days = max(0.0, (datetime.now(UTC) - d).days)
     return max(0.3, math.exp(-days / 90.0))
 
 

@@ -6,10 +6,10 @@ import pytest
 from selectolax.lexbor import LexborHTMLParser
 
 import ipo_watch.sources.ipowatch as ipowatch_module
+from ipo_watch.models import Ipo
+from ipo_watch.sources.base import compute_gmp_pct
 from ipo_watch.sources.ipowatch import IpoWatch
 from ipo_watch.util import clean, parse_money, parse_pct
-from ipo_watch.sources.base import compute_gmp_pct
-from ipo_watch.models import Ipo
 
 FIXTURE = Path(__file__).parent / "fixtures" / "ipowatch.html"
 LIVE_FIXTURE = Path(__file__).parent / "fixtures" / "ipowatch_2026-11.html"
@@ -28,7 +28,7 @@ def _parse_fixture() -> list[Ipo]:
             continue
         idx = {h: i for i, h in enumerate(header)}
 
-        def col(cells, *keys):
+        def col(cells, *keys, idx=idx):
             for k in keys:
                 for h, i in idx.items():
                     if k in h and i < len(cells):

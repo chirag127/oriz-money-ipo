@@ -7,6 +7,8 @@ Renders the page, extracts the first table that has a GMP-ish header.
 
 from __future__ import annotations
 
+import contextlib
+
 from ..models import Ipo
 from ..util import clean, parse_money, parse_pct
 from .base import Source, compute_gmp_pct
@@ -32,10 +34,8 @@ class PlaywrightTable(Source):
             try:
                 page.goto(self.url, wait_until="networkidle", timeout=45000)
                 # data tables often hydrate after networkidle; give rows a beat
-                try:
+                with contextlib.suppress(Exception):
                     page.wait_for_selector("table tr td", timeout=8000)
-                except Exception:  # noqa: BLE001
-                    pass
                 tables = page.query_selector_all("table")
                 out: list[Ipo] = []
                 for t in tables:
@@ -48,7 +48,7 @@ class PlaywrightTable(Source):
                         continue
                     idx = {h: i for i, h in enumerate(header)}
 
-                    def col(cells, *keys):
+                    def col(cells, *keys, idx=idx):
                         for k in keys:
                             for h, i in idx.items():
                                 if k in h and i < len(cells):

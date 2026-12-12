@@ -1,6 +1,6 @@
 """Unit tests for util parsing helpers."""
 
-from ipo_watch.util import parse_money, parse_pct, upper_band, slugify, clean
+from ipo_watch.util import clean, parse_money, parse_pct, slugify, upper_band
 
 
 def test_parse_money():

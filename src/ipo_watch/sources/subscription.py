@@ -11,12 +11,13 @@ we never fabricate numbers).
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import re
 import time
 
 from ..models import Ipo
-from ..util import clean, parse_money
+from ..util import clean
 
 log = logging.getLogger("ipo_watch")
 
@@ -61,10 +62,8 @@ def _render_rows() -> list[list[str]]:
         try:
             page = browser.new_page(user_agent="Mozilla/5.0 (X11; Linux x86_64) Chrome/126.0")
             page.goto(SUBS_URL, wait_until="networkidle", timeout=45000)
-            try:
+            with contextlib.suppress(Exception):
                 page.wait_for_selector("table tr td", timeout=10000)
-            except Exception:  # noqa: BLE001
-                pass
             for t in page.query_selector_all("table"):
                 rows = t.query_selector_all("tr")
                 if len(rows) < 2:
