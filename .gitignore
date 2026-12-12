@@ -20,3 +20,6 @@ web/.astro/
 
 # keep data/ (it's the DB) but ignore scratch
 data/*.tmp
+
+# playwright-cli session output
+.playwright-cli/
