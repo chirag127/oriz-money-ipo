@@ -1,14 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { Card, CardContent, CardDescription, CardTitle } from '@chirag127/oriz-shell/ui/card';
-import { loadSnapshot, type Ipo } from '../../lib/data';
+import { loadAllIpos, type Ipo } from '../../lib/data';
 
 const B = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 export function getStaticPaths() {
-  const snap = loadSnapshot();
-  return snap.picks
-    .filter((p) => p.slug)
+  return loadAllIpos()
     .map((ipo) => ({ params: { slug: ipo.slug }, props: { ipo } }));
 }
 

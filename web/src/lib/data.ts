@@ -113,3 +113,34 @@ export function loadHistory(): HistoryEntry[] {
   }
   return [];
 }
+
+// Every IPO that ever had a page: all history snapshots (oldest first), then the latest
+// snapshot wins. Used so each chip on the history page links to a built page.
+export function loadAllIpos(): Ipo[] {
+  const bySlug = new Map<string, Ipo>();
+  for (const dir of HISTORY_DIRS) {
+    try {
+      const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+      for (const f of files) {
+        const snap = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8'));
+        for (const p of (snap.picks ?? []) as Ipo[]) {
+          if (p.slug) bySlug.set(p.slug, { ...EMPTY_IPO, ...p, videos: p.videos ?? [] });
+        }
+      }
+      break;
+    } catch {
+      /* try next */
+    }
+  }
+  for (const p of loadSnapshot().picks) {
+    if (p.slug) bySlug.set(p.slug, p);
+  }
+  return [...bySlug.values()];
+}
+
+const EMPTY_IPO = {
+  gmp: null, gmp_pct: null, price_band: '', lot_size: '', open_date: '', close_date: '',
+  listing_date: '', est_listing: '', ipo_type: '', status: '', source: '', issue_size: '',
+  sub_total: null, sub_qib: null, sub_nii: null, sub_retail: null, review_score: 0,
+  videos: [], summary: '', comment_analysis: '',
+};
