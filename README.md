@@ -71,7 +71,7 @@ src/ipo_watch/
   notify/channels.py  # Telegram + ntfy
   util.py
 data/                 # latest.json + history  (git-as-DB)
-web/                  # Astro terminal site → ipo.oriz.in
+site/                  # Astro terminal site → ipo.oriz.in
 tests/                # pytest
 .github/workflows/    # ci.yml (build) + scrape.yml (hourly cron)
 ```

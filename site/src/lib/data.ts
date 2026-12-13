@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-// Astro runs from web/; data lives at ../data. Resolve from cwd first
+// Astro runs from site/; data lives at ../data. Resolve from cwd first
 // (stable at build), fall back to a path relative to this module.
 const CANDIDATES = [
   path.resolve(process.cwd(), '../data/latest.json'),

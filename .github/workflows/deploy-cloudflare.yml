@@ -22,12 +22,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: site/package.json
       - name: Install
-        working-directory: web
+        working-directory: site
         run: npm ci || npm install --no-audit --no-fund
       - name: Build for root
-        working-directory: web
+        working-directory: site
         run: npm run build
         env:
           PAGES_BASE: /
@@ -36,4 +36,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy web/dist --project-name=oriz-ipo --branch=main
+          command: pages deploy site/dist --project-name=oriz-ipo --branch=main

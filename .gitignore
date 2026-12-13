@@ -10,8 +10,8 @@ dist/
 
 # Node / Astro
 node_modules/
-web/dist/
-web/.astro/
+site/dist/
+site/.astro/
 .DS_Store
 
 # secrets — never commit

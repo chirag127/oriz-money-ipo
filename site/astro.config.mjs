@@ -13,5 +13,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [react()],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()], resolve: { dedupe: ['astro', 'react', 'react-dom'] }, ssr: { noExternal: ['@chirag127/oriz-shell', '@chirag127/oriz-design', 'radix-ui', /^@radix-ui\//, '@base-ui/react', 'cmdk', 'lucide-react'] } },
 });

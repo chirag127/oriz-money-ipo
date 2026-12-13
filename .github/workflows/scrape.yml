@@ -65,14 +65,14 @@ jobs:
         run: |
           python -m ipo_watch \
             --data data \
-            --content web/src/content/ipo \
+            --content site/src/content/ipo \
             --iterations 3 --interval 60 -v
 
       - name: Commit data + generated posts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data web/src/content/ipo
+          git add data site/src/content/ipo
           if git diff --cached --quiet; then
             echo "no data change"
           else
