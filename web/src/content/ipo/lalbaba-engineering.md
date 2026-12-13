@@ -13,8 +13,8 @@ Lalbaba Engineering is a Mainboard IPO currently marked Open. The grey-market pr
 
 ## Reviews
 
-- [Lalbaba engineering IPO review | Lal Baba IPO latest GMP | Upcoming IPO | Oyo | Atomberg IPO GMP ](https://www.youtube.com/watch?v=qgMAJool9M8) — Vibhor Varshney (11,035 views)
-- [Latest IPO Ranking | Lalbaba Engineering IPO vs Atomberg IPO vs OYO IPO vs Fibe IPO | IPO Comparison](https://www.youtube.com/watch?v=R1tEvONFfPw) — Ankur Singh (714 views)
-- [Lalbaba Engineering IPO Review | Lalbaba Engineering IPO Apply or Avoid ?](https://www.youtube.com/watch?v=MY_dEIKLfeI) — Financial Yoddha (1,716 views)
-- [Lalbaba Engineering IPO Review | Apply or Avoid? | Incred Holdings IPO | Oyo IPO | Atomberg IPO](https://www.youtube.com/watch?v=SOWfWN9v9fQ) — Yogesh Mantri (13,949 views)
-- [4 IPO comparison | OYO vs Atomberg vs social worth Fibe vs Lalbaba engineering | Latest IPO GMP ](https://www.youtube.com/watch?v=XBfYhFBRLak) — Vibhor Varshney (61,713 views)
+- [Lalbaba engineering IPO review | Lal Baba IPO latest GMP | Upcoming IPO | Oyo | Atomberg IPO GMP ](https://www.youtube.com/watch?v=qgMAJool9M8) — Vibhor Varshney (27,755 views)
+- [Lalbaba Engineering Ltd. - #IPO Review by @Tradeswift1](https://www.youtube.com/watch?v=L2p5lEihWhY) — Sandeep Jain (19,740 views)
+- [Lalbaba Engineering IPO | Lalbaba Engineering IPO GMP| Upcoming IPO List 2026 | Stock Market Tak](https://www.youtube.com/watch?v=Zdytj75Q46c) — Stock Market Tak (4,582 views)
+- [Lalbaba Engineering ipo Review || Lalbaba Engineering ipo #ipo #gmp](https://www.youtube.com/watch?v=XxB_LjhUUA8) — Vikki Digital (40 views)
+- [4 IPO comparison | OYO vs Atomberg vs social worth Fibe vs Lalbaba engineering | Latest IPO GMP ](https://www.youtube.com/watch?v=XBfYhFBRLak) — Vibhor Varshney (69,601 views)
