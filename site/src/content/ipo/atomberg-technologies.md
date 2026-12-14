@@ -1,20 +1,20 @@
 ---
-title: "Atomberg Technologies IPO — 35.4% grey-market premium"
-gmp_pct: 35.43
-gmp: "45.0"
+title: "Atomberg Technologies IPO — 48.8% grey-market premium"
+gmp_pct: 48.82
+gmp: "62.0"
 price_band: "₹127"
 ipo_type: "Mainboard"
 status: "Open"
 source: "ipowatch"
-review_score: 0.5618
+review_score: 0.6095
 ---
 
-Atomberg Technologies is a Mainboard IPO currently marked Open. The grey-market premium is running near 35.4% of the upper price band (about ₹45 over the band), which is the market's informal read on possible listing-day gains. Note that GMP is an unofficial, unregulated and thinly-traded signal that can move sharply or vanish before listing, so it should be treated as sentiment, not a forecast. The book is subscribed overall 2.42x, QIB 0.97x, NII/HNI 2.74x, retail 4.94x. A stronger QIB figure points to institutional conviction, heavy NII/HNI bidding often reflects leveraged listing-gain interest, and the retail number shows how crowded the trade is with small investors. The issue size is ₹1329.57 Cr. As a mainboard issue it is generally larger and more liquid than an SME listing. Timeline: opens 11 Dec - 15 Dec. Given the current stage, so the issue is currently biddable. Across 5 YouTube reviews the aggregate score is 0.56/1, with commentary reading mixed. This reflects reviewer opinion rather than fact, and coverage tends to emphasise listing-gain potential more than long-term fundamentals. On balance, this may interest applicants comfortable with GMP-driven, listing-oriented positioning who accept that the premium can swing before listing. Investors who need liquidity, are risk-averse, or who would treat GMP as a guaranteed gain, have clear reasons to be cautious. None of the above is a recommendation.
+Atomberg Technologies is a Mainboard IPO currently marked Open. The grey-market premium is running near 48.8% of the upper price band (about ₹62 over the band), which is the market's informal read on possible listing-day gains. Note that GMP is an unofficial, unregulated and thinly-traded signal that can move sharply or vanish before listing, so it should be treated as sentiment, not a forecast. Live subscription figures are not yet available for this issue, so demand across QIB, NII and retail cannot be gauged from this snapshot. As a mainboard issue it is generally larger and more liquid than an SME listing. Timeline: opens 11 Dec - 15 Dec. Given the current stage, so the issue is currently biddable. Across 5 YouTube reviews the aggregate score is 0.61/1, with commentary reading lean positive / apply-side. This reflects reviewer opinion rather than fact, and coverage tends to emphasise listing-gain potential more than long-term fundamentals. On balance, this may interest applicants comfortable with GMP-driven, listing-oriented positioning who accept that the premium can swing before listing. Investors who need liquidity, are risk-averse, or who would treat GMP as a guaranteed gain, have clear reasons to be cautious. None of the above is a recommendation.
 
 ## Reviews
 
-- [Atomberg IPO Review || Atomberg Technologies IPO || Atomberg IPO GMP](https://www.youtube.com/watch?v=xV8VfNs22OA) — Palash Bopche -WealthyFied (12,544 views)
-- [Don’t Apply for Atomberg IPO Before Watching This!](https://www.youtube.com/watch?v=7bwiArUQvps) — Pranjal Kamra (108,486 views)
-- [Atomberg IPO GMP Today | Apply or Avoid? | Atomberg Technologies IPO Review & Listing Gain](https://www.youtube.com/watch?v=1ynPh0JL1oU) — Any Tech Help (57 views)
-- [Atomberg Technologies Ltd. | Key Things You Need to Know | CA Rachana Ranade](https://www.youtube.com/watch?v=s2FHeKe_yFY) — CA Rachana Phadke Ranade (231,458 views)
-- [Atomberg technologies IPO Review | Atomberg IPO latest GMP | Upcoming IPO | Vibhor Varshney #ipo](https://www.youtube.com/watch?v=F1Q0FtefEEc) — Vibhor Varshney (31,273 views)
+- [Atomberg IPO Review || Atomberg Technologies IPO || Atomberg IPO GMP](https://www.youtube.com/watch?v=xV8VfNs22OA) — Palash Bopche -WealthyFied (28,551 views)
+- [Atomberg Technologies IPO GMP | OYO IPO GMP | Upcoming IPO in December 2026 | Stock Market Tak](https://www.youtube.com/watch?v=zd42NBalEBU) — Stock Market Tak (1,574 views)
+- [Atomberg & Oyo IPO: Apply or Avoid? Listing Gain Chances| IPO Review Kannada|Share Market In Kannada](https://www.youtube.com/watch?v=44px1SY3i6g) — Share Market In Kannada (2,477 views)
+- [Is Atomberg IPO a Trap? Investor Analysis](https://www.youtube.com/watch?v=NgVWQnhc9Bw) — CA Lavish Purvi (0 views)
+- [Atomberg Technologies IPO 2026 🔥 Apply or Avoid? | GMP, Price, Financials & Listing Gain Analysis](https://www.youtube.com/watch?v=CfSEtUw01_M) — Latest Stock Update (38 views)
