@@ -47,7 +47,7 @@ flowchart LR
 - Keeps only IPOs with **GMP > 5%**, ranked by GMP (review score is the tiebreaker).
 - **YouTube reviews** via `yt-dlp ytsearch` — no API key. Score = view-weighted recency + positive-title signal.
 - **g4f (GPT4Free)** keyless AI blurb per IPO; deterministic template fallback if every provider fails — never blocks the run.
-- Notifies **Telegram** + **ntfy** only when the pick set changes (i2i-style per-IPO blocks, chunked to Telegram's 4096 limit).
+- Notifies **Telegram** + **ntfy** when the pick signature differs from that channel's last acknowledged delivery; failed or unconfigured channels remain eligible on later runs (i2i-style per-IPO blocks, chunked to Telegram's 4096 limit).
 - **git-as-DB** — `data/latest.json` + history committed each run; free, versioned.
 - Static **Astro** GMP-terminal site rebuilt on push via Cloudflare Pages.
 - Self-loop (`--iterations N --interval S`) for sub-hourly polling inside one Actions run.
@@ -83,10 +83,28 @@ pip install -e ".[browser,dev]"
 python -m playwright install chromium         # for JS-rendered sources
 python -m ipo_watch --data data --no-notify   # scrape + rank + reviews
 pytest -q                                     # tests
-cd web && npm install && npm run build        # build the site
+cd site && pnpm install && pnpm run build     # build the site
 ```
 
 CLI flags: `--no-reviews`, `--no-llm`, `--no-notify`, `--content DIR`, `--iterations N`, `--interval S`, `-v`.
+
+### Notification delivery state
+
+`data/latest.json` records observed picks independently of delivery.
+`data/notification-state.json` records the last successfully acknowledged pick
+signature for each channel (name and rounded GMP percentage). `--no-notify`
+updates observations but never reads or advances delivery acknowledgments.
+Missing or unreadable acknowledgment state is treated as unacknowledged; old
+snapshots alone never imply delivery. The first notification-enabled run after
+this upgrade may therefore repeat already delivered picks.
+
+A failed/unconfigured channel retries the current picks on a later run while
+successful channels are skipped until their signature changes. An ambiguous
+send, partially delivered Telegram chunks, or a local acknowledgment-write
+failure can cause duplicates on retry; delivery is not exactly-once. Acknowledgments
+and each snapshot file use complete-file local replacement. This does not make
+external sends or the multiple snapshot files one atomic transaction. Keep
+notification state with scraper data in backups and existing scheduled commits.
 
 ## Configuration
 

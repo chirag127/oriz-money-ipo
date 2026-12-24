@@ -1,8 +1,20 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
+@import '@chirag127/oriz-shell/shell.css';
 
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; }
+main :where(h1, h2, h3) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+main :where(p, li) { overflow-wrap: anywhere; }
+main :where(li, [data-slot="card"]) { min-width: 0; }
+main a { white-space: normal; }
+main a:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  main a:focus-visible { outline-color: Highlight; }
+}
 .num { font-variant-numeric: tabular-nums; }
 :root { --gain: #15803d; --loss: #b42318; }
 .dark { --gain: #4ade80; --loss: #f97066; }

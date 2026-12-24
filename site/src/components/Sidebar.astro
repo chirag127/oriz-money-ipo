@@ -1,5 +1,4 @@
 ---
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 
 interface Props {
@@ -9,27 +8,23 @@ interface Props {
 const { toc, nav } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => path === href.replace(/\/$/, '');
-const link = (current: boolean) => buttonVariants({ variant: current ? 'default' : 'ghost', size: 'sm' }) + ' w-full justify-start';
+const link = (current: boolean) => buttonVariants({ variant: 'ghost', size: 'sm' }) + ' h-auto min-h-11 w-full min-w-0 justify-start rounded-none whitespace-normal break-words text-left' + (current ? ' bg-accent font-medium text-accent-foreground' : '');
 ---
-<aside aria-label="IPO navigation" class="w-full shrink-0 px-4 pt-6 sm:px-6 lg:w-72 lg:self-start lg:pr-0 lg:pl-8">
-  <Card size="sm">
-    <CardContent>
-      <nav aria-label="Sections">
-        <p class="mb-2 px-2 font-semibold text-muted-foreground">IPO</p>
-        <ul class="flex flex-wrap gap-1 lg:grid">
-          {nav.map((n) => (
-            <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} class={link(isCurrent(n.href))}>{n.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      {toc.length > 0 && (
-        <nav aria-label="On this page" class="mt-2">
-          <p class="mb-2 px-2 font-semibold text-muted-foreground">On this page</p>
-          <ul class="flex flex-wrap gap-1 lg:grid">
-            {toc.map((t) => (<li><a href={`#${t.id}`} class={link(false)}>{t.label}</a></li>))}
-          </ul>
-        </nav>
-      )}
-    </CardContent>
-  </Card>
+<aside aria-label="IPO navigation" class="w-full min-w-0 shrink-0 px-4 pt-6 sm:px-6 lg:w-72 lg:self-start lg:pr-0 lg:pl-8">
+  <nav aria-label="IPO sections">
+    <p class="mb-2 px-2 font-semibold text-muted-foreground">IPO</p>
+    <ul class="flex flex-wrap gap-1 lg:grid">
+      {nav.map((n) => (
+        <li class="min-w-0 max-w-full"><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} class={link(isCurrent(n.href))}>{n.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  {toc.length > 0 && (
+    <nav aria-label="On this page" class="mt-6">
+      <p class="mb-2 px-2 font-semibold text-muted-foreground">On this page</p>
+      <ul class="flex flex-wrap gap-1 lg:grid">
+        {toc.map((t) => (<li class="min-w-0 max-w-full"><a href={`#${t.id}`} class={link(false)}>{t.label}</a></li>))}
+      </ul>
+    </nav>
+  )}
 </aside>

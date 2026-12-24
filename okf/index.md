@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: "oriz-money-ipo knowledge"
 description: "Repository scope, commands, and navigation for oriz-money-ipo within the ORIZ site family."
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # oriz-money-ipo knowledge

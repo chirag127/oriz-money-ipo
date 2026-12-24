@@ -59,6 +59,22 @@ def test_ipo_block_has_analysis_and_page_link():
     assert 'href="https://ipo.oriz.in/ipo/zeta"' in block  # clickable Analysis link
 
 
+def test_telegram_escapes_scraped_fields_without_escaping_generated_link():
+    i = _ipo('Alpha <Series> & Co', 22.0, slug='alpha')
+    for field in ('issue_size', 'price_band', 'ipo_type', 'status',
+                  'listing_date', 'est_listing', 'source'):
+        setattr(i, field, f'{field} <value> & more')
+    text = '\n'.join(format_messages([i], '<source> & other'))
+    assert 'Alpha &lt;Series&gt; &amp; Co' in text
+    for field in ('issue_size', 'price_band', 'ipo_type', 'status',
+                  'listing_date', 'est_listing', 'source'):
+        assert f'{field} &lt;value&gt; &amp; more' in text
+    assert '(via &lt;source&gt; &amp; other)' in text
+    assert '<a href="https://ipo.oriz.in/ipo/alpha">Analysis</a>' in text
+    assert 'Alpha <Series> & Co' in _fmt_ntfy([i], '<source> & other')
+    assert 'issue_size <value> & more' in _fmt_ntfy([i], '<source> & other')
+
+
 def test_fmt_ntfy_plain_text():
     i = _ipo("Eta", 22.0, slug="eta")
     i.issue_size = "₹500 Cr"

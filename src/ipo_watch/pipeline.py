@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import tempfile
 from pathlib import Path
 
 from .llm.summary import analyse_comments, summarise
@@ -64,14 +66,42 @@ def _ipo_from_dict(d: dict) -> Ipo:
     return ipo
 
 
+def _write_atomic(path: Path, payload: str) -> None:
+    """Replace one complete local file; a failed write leaves its predecessor intact."""
+    fd, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    os.close(fd)
+    temporary = Path(name)
+    try:
+        temporary.write_text(payload, encoding="utf-8")
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def write_snapshot(snap: Snapshot, data_dir: Path) -> None:
     data_dir.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(snap.to_dict(), indent=2, ensure_ascii=False)
-    (data_dir / "latest.json").write_text(payload, encoding="utf-8")
+    _write_atomic(data_dir / "latest.json", payload)
     day = snap.generated_at[:10] or "snapshot"
     (data_dir / "history").mkdir(exist_ok=True)
-    (data_dir / "history" / f"{day}.json").write_text(payload, encoding="utf-8")
+    _write_atomic(data_dir / "history" / f"{day}.json", payload)
     log.info("wrote latest.json + history/%s.json", day)
+
+
+def _load_acknowledgments(path: Path) -> dict:
+    # Old snapshots prove observation, not delivery. Missing/unreadable state
+    # therefore starts with no acknowledgments; an uncertain send may be retried.
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as error:
+        log.warning("could not read notification acknowledgments: %s", error)
+        return {}
+    if not isinstance(state, dict):
+        log.warning("invalid notification acknowledgments — treating as unacknowledged")
+        return {}
+    return state
 
 
 def write_blog_posts(picks: list[Ipo], content_dir: Path) -> int:
@@ -143,10 +173,23 @@ def run(
     if content_dir is not None:
         write_blog_posts(picks, content_dir)
 
-    if with_notify and changed:
+    if with_notify:
         from .notify.channels import notify_all
-        notify_all(picks, source)
-    elif with_notify:
-        log.info("no change since last run — skipping notification")
+        state_path = data_dir / "notification-state.json"
+        acknowledged = _load_acknowledgments(state_path)
+        signature = _change_key(picks)
+        pending = {
+            channel for channel in ("telegram", "ntfy")
+            if acknowledged.get(channel) != signature
+        }
+        if pending:
+            results = notify_all(picks, source, channels=pending)
+            delivered = [channel for channel in pending if results.get(channel) is True]
+            if delivered:
+                for channel in delivered:
+                    acknowledged[channel] = signature
+                _write_atomic(state_path, json.dumps(acknowledged, indent=2, ensure_ascii=False))
+        else:
+            log.info("current picks acknowledged by all channels — skipping notification")
 
     return snap, changed

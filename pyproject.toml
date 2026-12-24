@@ -1,4 +1,5 @@
 [project]
+license = "MIT"
 name = "ipo-watch"
 version = "0.1.0"
 description = "Hourly India IPO grey-market-premium (GMP) analyzer + notifier"

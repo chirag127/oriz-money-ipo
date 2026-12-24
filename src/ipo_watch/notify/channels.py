@@ -69,8 +69,8 @@ def _ipo_block(ipo: Ipo, rank: int) -> str:
         parts.append(f"Est: {ipo.est_listing}")
     if ipo.source:
         parts.append(f"Src: {ipo.source}")
-    parts.append(f'<a href="{_esc(url)}">Analysis</a>')
-    return f"{rank}. " + " | ".join(parts)
+    text = " | ".join(_esc(part) for part in parts)
+    return f'{rank}. {text} | <a href="{_esc(url)}">Analysis</a>'
 
 
 def format_messages(picks: list[Ipo], source: str) -> list[str]:
@@ -186,9 +186,14 @@ def _fmt_ntfy(picks: list[Ipo], source: str) -> str:
     return "\n".join(lines)
 
 
-def notify_all(picks: list[Ipo], source: str) -> dict[str, bool]:
-    messages = format_messages(picks, source)
-    return {
-        "telegram": send_telegram(messages),
-        "ntfy": send_ntfy(_fmt_ntfy(picks, source)),
-    }
+def notify_all(
+    picks: list[Ipo], source: str, channels: set[str] | None = None,
+) -> dict[str, bool]:
+    """Attempt only requested channels; False (including unconfigured) is not an ack."""
+    requested = {"telegram", "ntfy"} if channels is None else channels
+    results = {}
+    if "telegram" in requested:
+        results["telegram"] = send_telegram(format_messages(picks, source))
+    if "ntfy" in requested:
+        results["ntfy"] = send_ntfy(_fmt_ntfy(picks, source))
+    return results

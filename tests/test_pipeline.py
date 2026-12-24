@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from ipo_watch.models import Ipo, ReviewVideo
 from ipo_watch.pipeline import THRESHOLD_PCT, _change_key, rank, write_blog_posts
 
@@ -74,6 +76,134 @@ def test_write_blog_posts(tmp_path: Path):
     assert "gmp_pct: 28.1" in md
     assert "Test summary." in md
     assert "youtu.be/x" in md
+
+
+@pytest.mark.parametrize('relative', ['latest.json', 'history/2026-12-24.json'])
+def test_snapshot_failed_write_preserves_complete_file(tmp_path, monkeypatch, relative):
+    from ipo_watch.models import Snapshot
+    from ipo_watch.pipeline import write_snapshot
+
+    snap = Snapshot(generated_at='2026-12-24T00:00:00+00:00', source='original')
+    write_snapshot(snap, tmp_path)
+    target = tmp_path / relative
+    previous = target.read_text(encoding='utf-8')
+    original_write = Path.write_text
+
+    def fail_write(path, text, *args, **kwargs):
+        if path.parent == target.parent:
+            original_write(path, text[:12], *args, **kwargs)
+            raise OSError('synthetic partial write')
+        return original_write(path, text, *args, **kwargs)
+
+    monkeypatch.setattr(Path, 'write_text', fail_write)
+    snap.source = 'replacement'
+    with pytest.raises(OSError, match='synthetic partial write'):
+        write_snapshot(snap, tmp_path)
+    assert target.read_text(encoding='utf-8') == previous
+    assert not list(target.parent.glob('*.tmp'))
+
+
+@pytest.mark.parametrize('first_notify', [True, False])
+def test_notifications_retry_only_unacknowledged_channels(tmp_path, monkeypatch, first_notify):
+    from ipo_watch import pipeline
+    from ipo_watch.notify import channels
+
+    monkeypatch.setattr(pipeline, 'scrape_first_available', lambda: ('fixture', [_ipo('Synthetic IPO', 12.0)]))
+    monkeypatch.setattr(pipeline, 'enrich_subscription', lambda picks: None)
+    calls = {'telegram': 0, 'ntfy': 0}
+
+    def telegram(messages):
+        calls['telegram'] += 1
+        return calls['telegram'] > 1
+
+    def ntfy(text):
+        calls['ntfy'] += 1
+        return True
+
+    monkeypatch.setattr(channels, 'send_telegram', telegram)
+    monkeypatch.setattr(channels, 'send_ntfy', ntfy)
+    kwargs = dict(data_dir=tmp_path, with_reviews=False, with_llm=False)
+    pipeline.run(**kwargs, with_notify=first_notify)
+    pipeline.run(**kwargs)
+    if not first_notify:
+        pipeline.run(**kwargs)
+    assert calls == {'telegram': 2, 'ntfy': 1}
+    pipeline.run(**kwargs)
+    assert calls == {'telegram': 2, 'ntfy': 1}
+
+
+def test_no_notify_preserves_acknowledged_state(tmp_path, monkeypatch):
+    from ipo_watch import pipeline
+    from ipo_watch.notify import channels
+
+    ipo = _ipo('Synthetic IPO', 12.0)
+    monkeypatch.setattr(pipeline, 'scrape_first_available', lambda: ('fixture', [ipo]))
+    monkeypatch.setattr(pipeline, 'enrich_subscription', lambda picks: None)
+    sent = []
+    monkeypatch.setattr(channels, 'send_telegram', lambda messages: sent.append('telegram') or True)
+    monkeypatch.setattr(channels, 'send_ntfy', lambda text: sent.append('ntfy') or True)
+    kwargs = dict(data_dir=tmp_path, with_reviews=False, with_llm=False)
+    pipeline.run(**kwargs)
+    state = tmp_path / 'notification-state.json'
+    previous = state.read_text(encoding='utf-8')
+    ipo.gmp_pct = 18.0
+    pipeline.run(**kwargs, with_notify=False)
+    assert state.read_text(encoding='utf-8') == previous
+    pipeline.run(**kwargs)
+    assert sent == ['telegram', 'ntfy', 'telegram', 'ntfy']
+
+
+@pytest.mark.parametrize('state', [None, 'not json', '[]'])
+def test_legacy_snapshot_does_not_acknowledge_delivery(tmp_path, monkeypatch, state):
+    from ipo_watch import pipeline
+    from ipo_watch.models import Snapshot
+    from ipo_watch.notify import channels
+
+    ipo = _ipo('Synthetic IPO', 12.0)
+    pipeline.write_snapshot(Snapshot(picks=[ipo]), tmp_path)
+    if state is not None:
+        (tmp_path / 'notification-state.json').write_text(state, encoding='utf-8')
+    monkeypatch.setattr(pipeline, 'scrape_first_available', lambda: ('fixture', [ipo]))
+    monkeypatch.setattr(pipeline, 'enrich_subscription', lambda picks: None)
+    sent = []
+    monkeypatch.setattr(channels, 'send_telegram', lambda messages: sent.append('telegram') or True)
+    monkeypatch.setattr(channels, 'send_ntfy', lambda text: sent.append('ntfy') or True)
+    _, changed = pipeline.run(tmp_path, with_reviews=False, with_llm=False)
+    assert changed is False
+    assert sent == ['telegram', 'ntfy']
+
+
+def test_acknowledgment_write_failure_preserves_state_and_retries(tmp_path, monkeypatch):
+    from ipo_watch import pipeline
+    from ipo_watch.notify import channels
+
+    ipo = _ipo('Synthetic IPO', 12.0)
+    monkeypatch.setattr(pipeline, 'scrape_first_available', lambda: ('fixture', [ipo]))
+    monkeypatch.setattr(pipeline, 'enrich_subscription', lambda picks: None)
+    sent = []
+    monkeypatch.setattr(channels, 'send_telegram', lambda messages: sent.append('telegram') or True)
+    monkeypatch.setattr(channels, 'send_ntfy', lambda text: sent.append('ntfy') or True)
+    kwargs = dict(data_dir=tmp_path, with_reviews=False, with_llm=False)
+    pipeline.run(**kwargs)
+    target = tmp_path / 'notification-state.json'
+    previous = target.read_text(encoding='utf-8')
+    original_write = Path.write_text
+
+    def fail_write(path, text, *args, **kwargs):
+        if 'notification-state.json' in path.name:
+            original_write(path, text[:12], *args, **kwargs)
+            raise OSError('synthetic acknowledgment write failure')
+        return original_write(path, text, *args, **kwargs)
+
+    ipo.gmp_pct = 18.0
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, 'write_text', fail_write)
+        with pytest.raises(OSError, match='synthetic acknowledgment write failure'):
+            pipeline.run(**kwargs)
+    assert target.read_text(encoding='utf-8') == previous
+    assert not list(tmp_path.glob('*.tmp'))
+    pipeline.run(**kwargs)
+    assert sent == ['telegram', 'ntfy'] * 3
 
 
 def test_threshold_is_five():

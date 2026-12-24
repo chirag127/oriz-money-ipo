@@ -1,5 +1,6 @@
 {
   "name": "oriz-ipo-web",
+  "license": "MIT",
   "type": "module",
   "version": "0.2.0",
   "private": true,
@@ -12,8 +13,8 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
-    "@chirag127/oriz-design": "file:../../../../kit/packages/oriz-design",
-    "@chirag127/oriz-shell": "file:../../../../kit/packages/oriz-shell",
+    "@chirag127/oriz-design": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "lucide-react": "^1.90.0",
