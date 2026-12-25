@@ -20,7 +20,7 @@ const nav = [
 ];
 ---
 <BaseLayout title={title} description={desc} siteName={SITE.name} siteUrl={SITE.origin} jsonLd={jsonLd}>
-  <Header slot="header" name="Oriz IPO" homeHref={B} badge="IPO" section="IPO" nav={nav} />
+  <Header slot="header" name="Oriz IPO" homeHref={B} badge="IPO" section="IPO" nav={nav} sidebar={{ groups: toc.length ? [{ label: 'On this page', items: toc.map(({ id, label }) => ({ label, href: `#${id}` })) }] : [] }} />
   <Sidebar slot="sidebar" toc={toc} nav={nav} />
   <slot />
   <Footer slot="footer" name="Oriz IPO" blurb={SITE.description} sectionTitle="IPO" links={nav} credit="Not investment advice. GMP is an unofficial grey-market signal." />

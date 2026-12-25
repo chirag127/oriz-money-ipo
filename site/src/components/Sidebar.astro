@@ -10,7 +10,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => path === href.replace(/\/$/, '');
 const link = (current: boolean) => buttonVariants({ variant: 'ghost', size: 'sm' }) + ' h-auto min-h-11 w-full min-w-0 justify-start rounded-none whitespace-normal break-words text-left' + (current ? ' bg-accent font-medium text-accent-foreground' : '');
 ---
-<aside aria-label="IPO navigation" class="w-full min-w-0 shrink-0 px-4 pt-6 sm:px-6 lg:w-72 lg:self-start lg:pr-0 lg:pl-8">
+<aside aria-label="IPO navigation" class="hidden min-w-0 shrink-0 px-4 pt-6 sm:px-6 lg:block lg:w-72 lg:self-start lg:pr-0 lg:pl-8">
   <nav aria-label="IPO sections">
     <p class="mb-2 px-2 font-semibold text-muted-foreground">IPO</p>
     <ul class="flex flex-wrap gap-1 lg:grid">
